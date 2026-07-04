@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ご予約｜湯気 - YUGE Sauna & Spa 神田</title>
+<meta name="description" content="湯気 YUGE Sauna & Spa 神田のオンライン予約ページ。10周年記念キャンペーンのご予約はこちらから。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.yuge-sauna.jp/reserve.html">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reserve.css">
+</head>
+<body class="reserve-body">
+
+<!-- TOP BAR (minimal) -->
+<div class="reserve-topbar">
+  <a href="index.html" class="topbar-back">← トップに戻る</a>
+  <a href="index.html"><img src="images/logo-light.png" alt="湯気 YUGE Sauna & Spa" class="topbar-logo"></a>
+</div>
+
+<!-- ===== FORM VIEW (single screen) ===== -->
+<main id="formView" class="reserve-main">
+  <div class="reserve-inner">
+
+    <div class="section-label">
+      <div class="label-line"></div>
+      <span>Reservation</span>
+    </div>
+    <h1 class="form-title">ご予約</h1>
+    <p class="form-lead">下記をご入力のうえ、お進みください。<br>所要時間は約2分です。</p>
+
+    <!-- ===== プラン ===== -->
+    <div class="form-block">
+      <h2 class="block-head">1. プラン</h2>
+
+      <div class="field-group">
+        <label class="field-label">ご希望プラン<span class="req">必須</span></label>
+        <div class="plan-select" id="planSelect">
+          <label class="plan-option" data-plan="01">
+            <input type="radio" name="plan" value="10周年パック（90分）">
+            <div class="plan-option-body">
+              <div class="plan-option-name">10周年パック</div>
+              <div class="plan-option-meta">90分 ／ サウナ×2＋ドリンク</div>
+              <div class="plan-option-price"><span class="po-original">¥2,000</span> ¥1,600</div>
+            </div>
+            <div class="plan-check"></div>
+          </label>
+          <label class="plan-option" data-plan="02">
+            <input type="radio" name="plan" value="ペア割（120分）">
+            <div class="plan-option-body">
+              <div class="plan-option-name">ペア割</div>
+              <div class="plan-option-meta">120分 ／ 2名・外気浴シート確保</div>
+              <div class="plan-option-price"><span class="po-original">¥5,600</span> ¥4,600</div>
+            </div>
+            <div class="plan-check"></div>
+          </label>
+          <label class="plan-option" data-plan="03">
+            <input type="radio" name="plan" value="朝活ととのい（90分）">
+            <div class="plan-option-body">
+              <div class="plan-option-name">朝活ととのい</div>
+              <div class="plan-option-meta">90分 ／ 7:00–10:00・平日限定</div>
+              <div class="plan-option-price"><span class="po-original">¥1,800</span> ¥1,400</div>
+            </div>
+            <div class="plan-check"></div>
+          </label>
+        </div>
+        <p class="field-msg" id="msgPlan"></p>
+      </div>
+
+      <!-- Date (custom calendar) -->
+      <div class="field-group">
+        <label class="field-label">ご来店日<span class="req">必須</span></label>
+        <button type="button" class="date-display" id="dateDisplay">
+          <span id="dateText">日付を選択</span>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v3M13 2v3"/></svg>
+        </button>
+        <div class="calendar hidden" id="calendar">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" id="calPrev">‹</button>
+            <span class="cal-month" id="calMonth"></span>
+            <button type="button" class="cal-nav" id="calNext">›</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <input type="hidden" id="resDate">
+        <p class="field-msg" id="msgDate"></p>
+      </div>
+
+      <!-- Time -->
+      <div class="field-group">
+        <label class="field-label">ご希望時間<span class="req">必須</span></label>
+        <div class="time-grid" id="timeGrid">
+          <button type="button" class="time-slot" data-time="07:00">07:00</button>
+          <button type="button" class="time-slot" data-time="09:00">09:00</button>
+          <button type="button" class="time-slot" data-time="11:00">11:00</button>
+          <button type="button" class="time-slot" data-time="13:00">13:00</button>
+          <button type="button" class="time-slot" data-time="15:00">15:00</button>
+          <button type="button" class="time-slot" data-time="17:00">17:00</button>
+          <button type="button" class="time-slot" data-time="19:00">19:00</button>
+          <button type="button" class="time-slot" data-time="21:00">21:00</button>
+        </div>
+        <p class="field-msg" id="msgTime"></p>
+      </div>
+
+      <!-- People -->
+      <div class="field-group">
+        <label class="field-label">ご利用人数<span class="req">必須</span></label>
+        <div class="stepper">
+          <button type="button" class="stepper-btn" id="peopleMinus">−</button>
+          <span class="stepper-value" id="peopleValue">1</span>
+          <span class="stepper-unit">名</span>
+          <button type="button" class="stepper-btn" id="peoplePlus">＋</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== お客様情報 ===== -->
+    <div class="form-block">
+      <h2 class="block-head">2. お客様情報</h2>
+
+      <div class="field-group">
+        <label class="field-label" for="resName">お名前<span class="req">必須</span></label>
+        <input type="text" id="resName" class="field-input" placeholder="山田 太郎" autocomplete="name">
+        <p class="field-msg" id="msgName"></p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="resKana">フリガナ</label>
+        <input type="text" id="resKana" class="field-input" placeholder="ヤマダ タロウ">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="resTel">電話番号<span class="req">必須</span></label>
+        <input type="tel" id="resTel" class="field-input" placeholder="090-1234-5678" autocomplete="tel">
+        <p class="field-msg" id="msgTel"></p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="resEmail">メールアドレス<span class="req">必須</span></label>
+        <input type="email" id="resEmail" class="field-input" placeholder="example@mail.com" autocomplete="email">
+        <p class="field-hint">予約確認メールをお送りします</p>
+        <p class="field-msg" id="msgEmail"></p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="resCoupon">クーポンコード</label>
+        <div class="coupon-field">
+          <input type="text" id="resCoupon" class="field-input" placeholder="YUGE10">
+          <span class="coupon-applied" id="couponApplied">適用中 ✓</span>
+        </div>
+        <p class="field-hint">10周年記念クーポンが自動適用されています</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">お支払い方法<span class="req">必須</span></label>
+        <div class="pay-select">
+          <label class="pay-option">
+            <input type="radio" name="pay" value="オンライン事前決済" checked>
+            <span>オンライン事前決済</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay" value="現地でのお支払い">
+            <span>現地でのお支払い</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 確認 ===== -->
+    <div class="form-block">
+      <h2 class="block-head">3. ご予約内容</h2>
+      <div class="confirm-box" id="confirmBox">
+        <div class="confirm-empty">プランと日時を選択すると、ここに合計金額が表示されます。</div>
+      </div>
+    </div>
+
+    <label class="privacy-check">
+      <input type="checkbox" id="resPrivacy">
+      <span><a href="#" class="privacy-link">プライバシーポリシー</a>に同意する<span class="req">必須</span></span>
+    </label>
+    <p class="field-msg" id="msgPrivacy"></p>
+
+    <div class="confirm-policy">
+      <p>※ キャンセルは入館前2時間まで無料です。</p>
+      <p>※ 無断キャンセルは次回以降の予約制限の対象となります。</p>
+      <p>※ 刺青のある方・泥酔された方のご入館はお断りしております。</p>
+    </div>
+
+    <button type="button" class="form-submit" id="submitReserve">この内容で予約する</button>
+
+  </div>
+</main>
+
+<!-- ===== COMPLETE VIEW (二次CV) ===== -->
+<main id="completeView" class="complete-view hidden">
+  <div class="complete-inner">
+    <div class="complete-check">
+      <svg viewBox="0 0 60 60" width="60" height="60">
+        <circle cx="30" cy="30" r="28" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+        <path d="M18 30 L26 38 L42 22" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 class="complete-title">ご予約ありがとうございます</h1>
+    <p class="complete-sub">予約確認メールをお送りしました。<br>当日のご来店を心よりお待ちしております。</p>
+
+    <div class="complete-summary" id="completeSummary"></div>
+
+    <div class="line-cv">
+      <div class="line-cv-badge">次回ご利用分</div>
+      <div class="line-cv-icon">
+        <svg viewBox="0 0 36 36" width="34" height="34"><rect width="36" height="36" rx="9" fill="#06C755"/><text x="18" y="25" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">L</text></svg>
+      </div>
+      <div class="line-cv-off">10<span class="line-cv-pct">%</span> OFF</div>
+      <h2 class="line-cv-title">LINE友だち追加で<br>次回クーポンを受け取る</h2>
+      <p class="line-cv-desc">いま友だち追加すると、次回ご利用時に使える<br><strong>10%OFFクーポン</strong>をその場でお届けします。</p>
+      <a href="#" class="line-cv-btn" id="lineAddBtn">
+        <span class="line-cv-btn-icon">L</span> LINE友だち追加する
+      </a>
+      <div class="line-cv-note">※ クーポンはLINE友だち限定の特典です</div>
+    </div>
+
+    <div class="line-qr-wrap">
+      <p class="line-qr-label">スマホ以外の方はQRコードから</p>
+      <img src="images/line-qr.png" alt="LINE友だち追加QRコード" class="line-qr-img">
+    </div>
+
+    <a href="index.html" class="complete-home">トップページに戻る</a>
+  </div>
+</main>
+
+<!-- ===== 送信中オーバーレイ ===== -->
+<div id="sendingOverlay" class="sending-overlay hidden">
+  <div class="sending-spinner"></div>
+  <p>送信しています…</p>
+</div>
+
+<script src="reserve.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#2A2A2A"/>
+  <!-- 湯気（steam）3本 -->
+  <g fill="none" stroke="#D9C7B3" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+    <path d="M24 15 C 22 18, 26 20, 24 23"/>
+    <path d="M32 13 C 30 16, 34 18, 32 21"/>
+    <path d="M40 15 C 38 18, 42 20, 40 23"/>
+  </g>
+  <!-- 「湯」の字 -->
+  <text x="32" y="50" font-family="'Noto Serif JP', 'Yu Mincho', serif" font-size="34" font-weight="600" fill="#D9C7B3" text-anchor="middle">湯</text>
+</svg>

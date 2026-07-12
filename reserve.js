@@ -2,12 +2,13 @@
 //  YUGE 予約フォーム（1画面構成）
 // ========================================
 
-// ▼▼▼ 確認メール送信の設定 ▼▼▼
-// Formspree（無料）を使う場合：https://formspree.io で登録し、
-// 発行されたフォームIDを下の 'xxxxxxxx' に貼り付けてください。
-// 設定するとお客様と店舗あての確認メールが自動送信されます。
-// 未設定（'xxxxxxxx'のまま）の場合は送信をスキップし、完了画面のみ表示します。
-const FORMSPREE_ID = 'xxxxxxxx';
+// ▼▼▼ 予約データの送信先（Google Apps Script）設定 ▼▼▼
+// Google Apps Scriptで「ウェブアプリ」を公開して発行される
+// URL（https://script.google.com/macros/s/●●●●/exec）を下に貼り付けてください。
+// 設定するとスプレッドシートへの保存とお客様への確認メールが自動で行われます。
+// 手順の詳細は「google-apps-script-setup-guide.txt」を参照してください。
+// 未設定（'YOUR_GAS_URL'のまま）の場合は送信をスキップし、完了画面のみ表示します。
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbzQQOy-_LcfH0u9tQYRUB7ozuv9ynn5yJBy-hxvoGogG5AGLNngSq-ek-JDBzR9Uozy/exec';
 // ▲▲▲ ここまで ▲▲▲
 
 const PLANS = {
@@ -212,19 +213,17 @@ document.getElementById('submitReserve').addEventListener('click', async () => {
   // 送信データ
   const plan = PLANS[state.planId];
   const payload = {
-    プラン: plan.name,
-    ご来店日: fmtDate(state.date),
-    時間: state.time + '〜',
-    人数: state.people + '名',
-    お名前: name.value.trim(),
-    フリガナ: document.getElementById('resKana').value.trim(),
-    電話番号: tel.value.trim(),
-    メール: email.value.trim(),
-    クーポン: couponInput.value.trim(),
-    お支払い: document.querySelector('input[name="pay"]:checked').value,
-    合計金額: fmtYen(calcTotal()),
-    _replyto: email.value.trim(),
-    _subject: '【湯気 YUGE】ご予約ありがとうございます'
+    plan: plan.name,
+    date: fmtDate(state.date),
+    time: state.time + '〜',
+    people: state.people + '名',
+    name: name.value.trim(),
+    kana: document.getElementById('resKana').value.trim(),
+    tel: tel.value.trim(),
+    email: email.value.trim(),
+    coupon: couponInput.value.trim(),
+    pay: document.querySelector('input[name="pay"]:checked').value,
+    total: fmtYen(calcTotal())
   };
 
   // 送信処理
@@ -232,15 +231,18 @@ document.getElementById('submitReserve').addEventListener('click', async () => {
   overlay.classList.remove('hidden');
 
   try {
-    if (FORMSPREE_ID && FORMSPREE_ID !== 'xxxxxxxx') {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+    if (GAS_URL && GAS_URL !== 'YOUR_GAS_URL') {
+      // Google Apps Scriptへ送信
+      // GASのdoPostはCORSプリフライトを避けるため text/plain で送る
+      await fetch(GAS_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error('送信に失敗しました');
+      // no-corsではレスポンス内容を読めないため、成功として扱う
     } else {
-      // 未設定時はデモとして1秒待つ
+      // 未設定時はデモとして少し待つ
       await new Promise(r => setTimeout(r, 800));
       console.log('【デモ】送信データ:', payload);
     }
